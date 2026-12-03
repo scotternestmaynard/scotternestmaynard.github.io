@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tripeer. | Scott Maynard</title>
+    <link rel="icon" type="image/svg+xml" href="images/88magic.svg">
     
     <!-- Modern Swiss Editorial Typography: Inter & Editorial Specimen Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2286,55 +2287,6 @@
         <div style='display:flex; gap:12px; flex-wrap:wrap; align-items:center;'>
           <button class='btn' onclick='openLoginScreen(&quot;access&quot;)'>Request Membership</button>
           <button class='btn-outline' onclick='toggleDropdown(&quot;dropSafety&quot;); document.getElementById(&quot;dropSafety&quot;).scrollIntoView({behavior:&quot;smooth&quot;});'>Our Harm-Reduction Ethos</button>
-        </div>
-      </div>
-    </section>
-
-    <section class='section reveal' id='directory'>
-      <div class='section-head'>
-        <div>
-          <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);'>21,940+ Verified Explorers</span>
-          <h2>Local Explorers</h2>
-        </div>
-        <div class='directory-controls-row'>
-          <input type='text' id='searchBox' class='search-input' placeholder='Search city or name...' oninput='renderCards(true)'>
-          <div class='rail-nav-group'>
-            <button type='button' class='rail-arrow-btn' onclick='nudgeRail(-320)' aria-label='Pan Left'>&larr;</button>
-            <button type='button' class='rail-arrow-btn' onclick='nudgeRail(320)' aria-label='Pan Right'>&rarr;</button>
-          </div>
-        </div>
-      </div>
-      <div class='filters' id='filterBar'>
-        <button class='filter-chip active' data-filter='All'>All Modalities</button>
-        <button class='filter-chip' data-filter='Integration Circles'>Integration Circles</button>
-        <button class='filter-chip' data-filter='Sound Baths'>Sound Baths</button>
-        <button class='filter-chip' data-filter='Microdosing'>Microdosing</button>
-        <button class='filter-chip' data-filter='Nature Walks'>Nature Walks</button>
-        <button class='filter-chip' data-filter='Trip Sitters'>Trip Sitters</button>
-        <button class='filter-chip' data-filter='Macrodose'>Macrodose</button>
-        <button class='filter-chip' data-filter='Festival Companion'>Festival Companion</button>
-        <button class='filter-chip' data-filter='Knowledge Share'>Knowledge Share</button>
-        <button class='filter-chip' data-filter='Plant Medicine'>Plant Medicine</button>
-        <button class='filter-chip' data-filter='Psychonaut'>Psychonaut</button>
-      </div>
-      <div class='member-rail-shell'>
-        <div class='member-rail' id='memberRail'></div>
-      </div>
-      <div class='rail-status-bar'>
-        <span>21,940+ verified explorers</span>
-        <div class='rail-progress-track'>
-          <div class='rail-progress-fill' id='railProgressFill'></div>
-        </div>
-      </div>
-
-      <div class='verify-cta-banner'>
-        <div class='verify-cta-copy'>
-          <h4>Want to browse the full member directory?</h4>
-          <p>Complete a quick peer-vetted safety check to unlock full profiles, local integration circles, and direct introductions.</p>
-        </div>
-        <div class='verify-cta-actions'>
-          <button type='button' class='btn' onclick='openLoginScreen(&quot;access&quot;)'>Get Verified to Join</button>
-          <button type='button' class='verify-inline-link' onclick='openLoginScreen(&quot;access&quot;)'>How verification works &rarr;</button>
         </div>
       </div>
     </section>
