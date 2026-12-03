@@ -63,17 +63,22 @@
             height: 64px;
         }
         
-        /* Header Logo with Swiss Signal Red Square */
+        /* Header Logo */
         .logo {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            gap: 10px;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
             text-decoration: none;
             color: #111111;
-            text-transform: uppercase;
+            transition: color 0.15s ease;
+        }
+
+        .logo:hover {
+            color: #D92B2B;
         }
 
         .logo-dot {
@@ -196,7 +201,7 @@
         }
 
         .hero-inner {
-            padding-top: 24px;
+            padding-top: 20px;
             padding-bottom: 48px;
         }
         
@@ -206,7 +211,7 @@
             align-items: center;
             gap: 16px;
             padding-bottom: 18px;
-            margin-bottom: 32px;
+            margin-bottom: 190px;
             border-bottom: 1px solid #E0E0E0;
             font-size: 11px;
             font-weight: 500;
@@ -737,8 +742,12 @@
             }
 
             .hero-inner {
-                padding-top: 20px;
+                padding-top: 16px;
                 padding-bottom: 36px;
+            }
+
+            .hero-top-meta {
+                margin-bottom: 152px;
             }
 
             .project-title {
@@ -845,7 +854,7 @@
                         <div class="system-card">
                             <div class="system-card-header">
                                 <span class="system-card-num">SYS. 01</span>
-                                <span class="system-card-label">Color  Palette</span>
+                                <span class="system-card-label">Color Palette</span>
                             </div>
                             <div class="system-card-body">
                                 <div class="swatch-row">
@@ -876,7 +885,7 @@
                         <div class="system-card">
                             <div class="system-card-header">
                                 <span class="system-card-num">SYS. 02</span>
-                                <span class="system-card-label"> Typography Pairing</span>
+                                <span class="system-card-label">Typography Pairing</span>
                             </div>
                             <div class="system-card-body">
                                 <div class="type-specimen-serif">
@@ -950,14 +959,14 @@
 
   nav {
     position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 248, 245, 0.84);
+    background: rgba(250, 248, 245, 0.88);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
-    padding: 16px 5%;
+    padding: 14px 5%;
     display: flex; justify-content: space-between; align-items: center;
   }
-  .brand-group { display: inline-flex; align-items: center; gap: 4px; }
+  .brand-group { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
   .brand-logo-slot { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; display: block; flex-shrink: 0; }
   .brand { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
   .nav-actions { display: flex; gap: 18px; align-items: center; font-size: 13px; }
@@ -968,6 +977,37 @@
     position: relative;
   }
   .nav-actions a:hover { color: var(--ink); }
+
+  /* Prominent Gradient Login CTA in Menu Bar */
+  .btn-login {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--lavender) 50%, var(--peach) 100%);
+    background-size: 160% 160%;
+    color: var(--ink);
+    border: 1px solid rgba(35, 43, 38, 0.2);
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(35, 43, 38, 0.08);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-position 0.4s ease, border-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-login:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(35, 43, 38, 0.12);
+    border-color: rgba(35, 43, 38, 0.28);
+  }
+  .btn-login.is-active {
+    background-position: 100% 50%;
+    border-color: var(--ink);
+    box-shadow: 0 4px 14px rgba(35, 43, 38, 0.14);
+  }
   
   /* Sandbox Mobile Menu Hamburger & Clean Navigation */
   .sandbox-menu-btn {
@@ -1062,6 +1102,177 @@
     background: var(--sage);
     border-color: rgba(35, 43, 38, 0.22);
     transform: translateY(-1px);
+  }
+
+  /* View Toggling: Main Sanctuary vs. Dedicated Login / Register / Access Screen */
+  .view-hidden { display: none !important; }
+
+  .auth-screen {
+    min-height: 650px;
+    padding: 52px 6% 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background:
+      radial-gradient(circle at 18% 20%, var(--lavender) 0%, transparent 65%),
+      radial-gradient(circle at 84% 24%, var(--peach) 0%, transparent 65%),
+      radial-gradient(circle at 50% 92%, var(--sage) 0%, transparent 72%),
+      var(--bg);
+  }
+  .auth-top-bar {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .auth-back-btn {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .auth-back-btn:hover {
+    background: #fff;
+    border-color: rgba(35, 43, 38, 0.25);
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 34px 32px;
+    box-shadow: 0 14px 34px rgba(35, 43, 38, 0.06);
+  }
+  .auth-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .auth-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--bg);
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .auth-tab {
+    background: transparent;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .auth-tab.active {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--lavender) 55%, var(--peach) 100%);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(35, 43, 38, 0.06);
+  }
+  .auth-panel { display: none; }
+  .auth-panel.active { display: block; }
+  .auth-field {
+    margin-bottom: 14px;
+  }
+  .auth-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .auth-field input,
+  .auth-field select,
+  .auth-field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .auth-field input:focus,
+  .auth-field select:focus,
+  .auth-field textarea:focus {
+    border-color: rgba(35, 43, 38, 0.35);
+    box-shadow: 0 0 0 3px rgba(230, 236, 232, 0.75);
+  }
+  .auth-row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .auth-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .auth-check input[type='checkbox'] {
+    width: auto;
+    margin: 0;
+    accent-color: var(--ink);
+  }
+  .auth-link-btn {
+    background: none;
+    border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .auth-submit {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .auth-footer-switch {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
   }
 
   /* Hero with Living Breathing Pastel Aura Orbs */
@@ -1877,319 +2088,425 @@
   }
   @media (max-width: 480px) {
     .footer-grid { grid-template-columns: 1fr; }
+    .auth-card { padding: 26px 20px; }
   }
 </style>
 </head>
 <body>
   <nav>
-    <div class='brand-group'>
+    <div class='brand-group' onclick='showMainView()'>
       <img src='images/Tripper/TLogo.png' alt='Tripeer' style='height: 22px; width: auto; display: block; transform: translateY(2px);'>
     </div>
     <div class='nav-actions'>
-      <a href='#directory' class='desktop-nav-link' onclick='document.getElementById(&quot;directory&quot;).scrollIntoView({behavior:&quot;smooth&quot;}); return false;'>Directory</a>
-      <a href='#circles' class='desktop-nav-link' onclick='document.getElementById(&quot;circles&quot;).scrollIntoView({behavior:&quot;smooth&quot;}); return false;'>Events</a>
-      <button class='btn desktop-nav-link' onclick='openInvite()'>Request Invite</button>
-      <button class='sandbox-menu-btn' onclick='toggleSandboxMenu()' aria-label='Open Navigation'>☰</button>
+      <a href='#directory' class='desktop-nav-link' onclick='navigateToSection(&quot;directory&quot;); return false;'>Directory</a>
+      <a href='#circles' class='desktop-nav-link' onclick='navigateToSection(&quot;circles&quot;); return false;'>Events</a>
+      <button type='button' class='btn-login desktop-nav-link' id='navLoginBtn' onclick='openLoginScreen(&quot;login&quot;)'>Login</button>
+      <button type='button' class='sandbox-menu-btn' onclick='toggleSandboxMenu()' aria-label='Open Navigation'>☰</button>
     </div>
   </nav>
 
   <div class='sandbox-menu-overlay' id='sandboxOverlay' onclick='toggleSandboxMenu()'></div>
   <div class='sandbox-mobile-menu' id='sandboxMobileDrawer'>
-    <button class='sandbox-mobile-close' onclick='toggleSandboxMenu()' aria-label='Close Navigation'>✕</button>
+    <button type='button' class='sandbox-mobile-close' onclick='toggleSandboxMenu()' aria-label='Close Navigation'>✕</button>
     <div style='font-family:&quot;Cormorant Garamond&quot;, serif; font-size:20px; font-weight:600; margin-bottom:8px;'>Navigation</div>
     <ul class='sandbox-mobile-links'>
-      <li><a href='#directory' onclick='toggleSandboxMenu(); document.getElementById(&quot;directory&quot;).scrollIntoView({behavior:&quot;smooth&quot;});'>Directory</a></li>
-      <li><a href='#circles' onclick='toggleSandboxMenu(); document.getElementById(&quot;circles&quot;).scrollIntoView({behavior:&quot;smooth&quot;});'>Events</a></li>
-      <li><a href='#' onclick='toggleSandboxMenu(); toggleDropdown(&quot;dropSafety&quot;);'>Safety Charter</a></li>
-      <li><a href='#' onclick='toggleSandboxMenu(); toggleDropdown(&quot;dropSpots&quot;);'>Set &amp; Setting Guides</a></li>
-      <li><a href='#' onclick='toggleSandboxMenu(); toggleDropdown(&quot;dropNotes&quot;);'>Field Notes</a></li>
+      <li><a href='#directory' onclick='toggleSandboxMenu(); navigateToSection(&quot;directory&quot;); return false;'>Directory</a></li>
+      <li><a href='#circles' onclick='toggleSandboxMenu(); navigateToSection(&quot;circles&quot;); return false;'>Events</a></li>
+      <li><a href='#' onclick='toggleSandboxMenu(); navigateToDropdown(&quot;dropSafety&quot;); return false;'>Safety Charter</a></li>
+      <li><a href='#' onclick='toggleSandboxMenu(); navigateToDropdown(&quot;dropSpots&quot;); return false;'>Set &amp; Setting Guides</a></li>
+      <li><a href='#' onclick='toggleSandboxMenu(); navigateToDropdown(&quot;dropNotes&quot;); return false;'>Field Notes</a></li>
     </ul>
-    <button class='btn' style='width:100%; margin-top:auto;' onclick='toggleSandboxMenu(); openInvite();'>Request Invite</button>
+    <button type='button' class='btn-login' style='width:100%; justify-content:center; margin-top:auto;' onclick='toggleSandboxMenu(); openLoginScreen(&quot;login&quot;);'>Login</button>
   </div>
 
-  <section class='hero'>
-    <div class='hero-aura hero-aura-1'></div>
-    <div class='hero-aura hero-aura-2'></div>
-    <div class='hero-aura hero-aura-3'></div>
-    <div class='hero-content'>
-      <img src='images/Tripper/TLogo.png' alt='Tripeer Logo' class='hero-logo-slot'>
-      <h1>Find kindred minds for<span class='hero-desktop-break'><br></span> <em>conscious</em> exploration.</h1>
-      <p>A calm, private sanctuary to connect with verified local psychonauts, integration circles, and trip companions.</p>
-      <div style='display:flex; gap:12px; justify-content:center; flex-wrap:wrap;'>
-        <button class='btn' onclick='document.getElementById(&quot;directory&quot;).scrollIntoView({behavior:&quot;smooth&quot;})'>Explore Community</button>
-        <button class='btn-outline' onclick='openInvite()'>Read Safety Charter</button>
+  <!-- Dedicated Login / Register / Request Access Screen -->
+  <section class='auth-screen view-hidden' id='authScreen'>
+    <div class='auth-top-bar'>
+      <button type='button' class='auth-back-btn' onclick='showMainView()'>&larr; Back to Sanctuary</button>
+      <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);'>Member Gateway</span>
+    </div>
+
+    <div class='auth-card'>
+      <h1 id='authHeading'>Welcome Back</h1>
+      <p class='auth-sub' id='authSubheading'>Sign in to access your local chapter, integration circles, and direct messages.</p>
+
+      <div class='auth-tabs' role='tablist'>
+        <button type='button' class='auth-tab active' id='tab-login' onclick='switchAuthTab(&quot;login&quot;)'>Login</button>
+        <button type='button' class='auth-tab' id='tab-register' onclick='switchAuthTab(&quot;register&quot;)'>Register</button>
+        <button type='button' class='auth-tab' id='tab-access' onclick='switchAuthTab(&quot;access&quot;)'>Request Access</button>
       </div>
+
+      <!-- 1. Login Form -->
+      <form class='auth-panel active' id='panel-login' onsubmit='handleLoginSubmit(event)'>
+        <div class='auth-field'>
+          <label for='loginEmail'>Email or Handle</label>
+          <input type='email' id='loginEmail' placeholder='explorer@tripeer.com' required>
+        </div>
+        <div class='auth-field'>
+          <label for='loginPassword'>Passphrase</label>
+          <input type='password' id='loginPassword' placeholder='Enter your passphrase' required>
+        </div>
+        <div class='auth-row-between'>
+          <label class='auth-check'>
+            <input type='checkbox' checked> Keep session quiet on this device
+          </label>
+          <button type='button' class='auth-link-btn' onclick='showToast(&quot;Recovery link sent if account is verified.&quot;)'>Forgot passphrase?</button>
+        </div>
+        <button type='submit' class='btn auth-submit'>Sign In to Tripeer</button>
+        <div class='auth-footer-switch'>
+          Have an invite code? <button type='button' class='auth-link-btn' onclick='switchAuthTab(&quot;register&quot;)'>Register your account</button>
+          &middot; <button type='button' class='auth-link-btn' onclick='switchAuthTab(&quot;access&quot;)'>Need access?</button>
+        </div>
+      </form>
+
+      <!-- 2. Register Form -->
+      <form class='auth-panel' id='panel-register' onsubmit='handleRegisterSubmit(event)'>
+        <div class='auth-field'>
+          <label for='regName'>Display Name</label>
+          <input type='text' id='regName' placeholder='How your chapter knows you' required>
+        </div>
+        <div class='auth-field'>
+          <label for='regEmail'>Email Address</label>
+          <input type='email' id='regEmail' placeholder='you@domain.com' required>
+        </div>
+        <div class='auth-field'>
+          <label for='regInviteCode'>Invite Code</label>
+          <input type='text' id='regInviteCode' placeholder='e.g. PNW-CIRCLE-26' required>
+        </div>
+        <div class='auth-field'>
+          <label for='regPassword'>Create Passphrase</label>
+          <input type='password' id='regPassword' placeholder='At least 10 characters' required>
+        </div>
+        <div class='auth-row-between'>
+          <label class='auth-check'>
+            <input type='checkbox' required> I agree to the Harm-Reduction &amp; Safety Charter
+          </label>
+        </div>
+        <button type='submit' class='btn auth-submit'>Create Member Account</button>
+        <div class='auth-footer-switch'>
+          Already registered? <button type='button' class='auth-link-btn' onclick='switchAuthTab(&quot;login&quot;)'>Sign in</button>
+        </div>
+      </form>
+
+      <!-- 3. Request Access Form -->
+      <form class='auth-panel' id='panel-access' onsubmit='handleAccessSubmit(event)'>
+        <div class='auth-field'>
+          <label for='accName'>Full or First Name</label>
+          <input type='text' id='accName' placeholder='Your name' required>
+        </div>
+        <div class='auth-field'>
+          <label for='accEmail'>Email Address</label>
+          <input type='email' id='accEmail' placeholder='you@domain.com' required>
+        </div>
+        <div class='auth-field'>
+          <label for='accChapter'>Primary Chapter / Region</label>
+          <select id='accChapter'>
+            <option>Seattle &amp; Bothell, WA</option>
+            <option>Portland, OR</option>
+            <option>San Francisco &amp; Bay Area, CA</option>
+            <option>Denver &amp; Boulder, CO</option>
+            <option>Austin, TX</option>
+            <option>Other / Remote</option>
+          </select>
+        </div>
+        <div class='auth-field'>
+          <label for='accNote'>Intentions &amp; Referral (Optional)</label>
+          <textarea id='accNote' rows='2' placeholder='Share what brings you to Tripeer or a peer who knows you...'></textarea>
+        </div>
+        <button type='submit' class='btn auth-submit'>Request Community Access</button>
+        <div class='auth-footer-switch'>
+          Already have an account? <button type='button' class='auth-link-btn' onclick='switchAuthTab(&quot;login&quot;)'>Login here</button>
+        </div>
+      </form>
     </div>
   </section>
 
-  <section class='editorial-showcase reveal'>
-    <div class='editorial-top-bar'>
-      <div>
-        <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); display:block; margin-bottom:6px;'>Three Pathways</span>
-        <h2>Get Involved</h2>
+  <!-- Main Sanctuary View -->
+  <div id='mainSanctuaryView'>
+    <section class='hero'>
+      <div class='hero-aura hero-aura-1'></div>
+      <div class='hero-aura hero-aura-2'></div>
+      <div class='hero-aura hero-aura-3'></div>
+      <div class='hero-content'>
+        <img src='images/Tripper/TLogo.png' alt='Tripeer Logo' class='hero-logo-slot'>
+        <h1>Find kindred minds for<span class='hero-desktop-break'><br></span> <em>conscious</em> exploration.</h1>
+        <p>A calm, private sanctuary to connect with verified local psychonauts, integration circles, and trip companions.</p>
+        <div style='display:flex; gap:12px; justify-content:center; flex-wrap:wrap;'>
+          <button class='btn' onclick='document.getElementById(&quot;directory&quot;).scrollIntoView({behavior:&quot;smooth&quot;})'>Explore Community</button>
+          <button class='btn-outline' onclick='openLoginScreen(&quot;access&quot;)'>Read Safety Charter</button>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div class='pillar-photo-grid'>
-      <div class='pillar-photo-card' onclick='document.getElementById(&quot;directory&quot;).scrollIntoView({behavior:&quot;smooth&quot;})'>
-        <img src='images/Tripper/Trip1Vert.jpg' alt='Connect with your local chapter'>
-        <div class='pillar-photo-overlay'>
-          <div>
-            <div class='pillar-eyebrow'>Connect</div>
-            <div class='pillar-title'>Find Your Local Trip Peers</div>
+    <section class='editorial-showcase reveal'>
+      <div class='editorial-top-bar'>
+        <div>
+          <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); display:block; margin-bottom:6px;'>Three Pathways</span>
+          <h2>Get Involved</h2>
+        </div>
+      </div>
+
+      <div class='pillar-photo-grid'>
+        <div class='pillar-photo-card' onclick='document.getElementById(&quot;directory&quot;).scrollIntoView({behavior:&quot;smooth&quot;})'>
+          <img src='images/Tripper/Trip1Vert.jpg' alt='Connect with your local chapter'>
+          <div class='pillar-photo-overlay'>
+            <div>
+              <div class='pillar-eyebrow'>Connect</div>
+              <div class='pillar-title'>Find Your Local Trip Peers</div>
+            </div>
+            <span class='pillar-cta-arrow'>Explore Directory &rarr;</span>
           </div>
-          <span class='pillar-cta-arrow'>Explore Directory &rarr;</span>
         </div>
-      </div>
 
-      <div class='pillar-photo-card' onclick='document.getElementById(&quot;circles&quot;).scrollIntoView({behavior:&quot;smooth&quot;})'>
-        <img src='images/Tripper/Trip2Vert.jpg' alt='Explore integration circles and nature walks'>
-        <div class='pillar-photo-overlay'>
-          <div>
-            <div class='pillar-eyebrow'>Explore</div>
-            <div class='pillar-title'>Guided Gatherings</div>
+        <div class='pillar-photo-card' onclick='document.getElementById(&quot;circles&quot;).scrollIntoView({behavior:&quot;smooth&quot;})'>
+          <img src='images/Tripper/Trip2Vert.jpg' alt='Explore integration circles and nature walks'>
+          <div class='pillar-photo-overlay'>
+            <div>
+              <div class='pillar-eyebrow'>Explore</div>
+              <div class='pillar-title'>Guided Gatherings</div>
+            </div>
+            <span class='pillar-cta-arrow'>View Calendar &rarr;</span>
           </div>
-          <span class='pillar-cta-arrow'>View Calendar &rarr;</span>
         </div>
-      </div>
 
-      <div class='pillar-photo-card' onclick='openInvite()'>
-        <img src='images/Tripper/Trip3Vert.jpg' alt='Lead and host community spaces'>
-        <div class='pillar-photo-overlay'>
-          <div>
-            <div class='pillar-eyebrow'>Steward</div>
-            <div class='pillar-title'>Hold Safe Space</div>
+        <div class='pillar-photo-card' onclick='openLoginScreen(&quot;access&quot;)'>
+          <img src='images/Tripper/Trip3Vert.jpg' alt='Lead and host community spaces'>
+          <div class='pillar-photo-overlay'>
+            <div>
+              <div class='pillar-eyebrow'>Steward</div>
+              <div class='pillar-title'>Hold Safe Space</div>
+            </div>
+            <span class='pillar-cta-arrow'>Host Guidelines &rarr;</span>
           </div>
-          <span class='pillar-cta-arrow'>Host Guidelines &rarr;</span>
+        </div>
+      </div>
+
+      <div class='editorial-manifesto'>
+        <p>Tripeer began with a simple conviction: intentional exploration should never feel isolating. Across the Pacific Northwest and beyond, our peer-vetted chapters bring together <em>thoughtful</em> explorers, somatic practitioners, and trusted trip sitters for grounded community and shared integration.</p>
+        <div style='display:flex; gap:12px; flex-wrap:wrap; align-items:center;'>
+          <button class='btn' onclick='openLoginScreen(&quot;access&quot;)'>Request Membership</button>
+          <button class='btn-outline' onclick='toggleDropdown(&quot;dropSafety&quot;); document.getElementById(&quot;dropSafety&quot;).scrollIntoView({behavior:&quot;smooth&quot;});'>Our Harm-Reduction Ethos</button>
+        </div>
+      </div>
+    </section>
+
+    <section class='section reveal' id='directory'>
+      <div class='section-head'>
+        <div>
+          <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);'>21,940+ Verified Explorers</span>
+          <h2>Local Explorers</h2>
+        </div>
+        <div class='directory-controls-row'>
+          <input type='text' id='searchBox' class='search-input' placeholder='Search city or name...' oninput='renderCards(true)'>
+          <div class='rail-nav-group'>
+            <button type='button' class='rail-arrow-btn' onclick='nudgeRail(-320)' aria-label='Pan Left'>&larr;</button>
+            <button type='button' class='rail-arrow-btn' onclick='nudgeRail(320)' aria-label='Pan Right'>&rarr;</button>
+          </div>
+        </div>
+      </div>
+      <div class='filters' id='filterBar'>
+        <button class='filter-chip active' data-filter='All'>All Modalities</button>
+        <button class='filter-chip' data-filter='Integration Circles'>Integration Circles</button>
+        <button class='filter-chip' data-filter='Sound Baths'>Sound Baths</button>
+        <button class='filter-chip' data-filter='Microdosing'>Microdosing</button>
+        <button class='filter-chip' data-filter='Nature Walks'>Nature Walks</button>
+        <button class='filter-chip' data-filter='Trip Sitters'>Trip Sitters</button>
+        <button class='filter-chip' data-filter='Macrodose'>Macrodose</button>
+        <button class='filter-chip' data-filter='Festival Companion'>Festival Companion</button>
+        <button class='filter-chip' data-filter='Knowledge Share'>Knowledge Share</button>
+        <button class='filter-chip' data-filter='Plant Medicine'>Plant Medicine</button>
+        <button class='filter-chip' data-filter='Psychonaut'>Psychonaut</button>
+      </div>
+      <div class='member-rail-shell'>
+        <div class='member-rail' id='memberRail'></div>
+      </div>
+      <div class='rail-status-bar'>
+        <span>21,940+ verified explorers</span>
+        <div class='rail-progress-track'>
+          <div class='rail-progress-fill' id='railProgressFill'></div>
+        </div>
+      </div>
+
+      <div class='verify-cta-banner'>
+        <div class='verify-cta-copy'>
+          <h4>Want to browse the full member directory?</h4>
+          <p>Complete a quick peer-vetted safety check to unlock full profiles, local integration circles, and direct introductions.</p>
+        </div>
+        <div class='verify-cta-actions'>
+          <button type='button' class='btn' onclick='openLoginScreen(&quot;access&quot;)'>Get Verified to Join</button>
+          <button type='button' class='verify-inline-link' onclick='openLoginScreen(&quot;access&quot;)'>How verification works &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class='action-gallery-section reveal'>
+      <div class='action-gallery-header'>
+        <span class='action-gallery-label'>Our Community in Action</span>
+      </div>
+      <div class='action-marquee-viewport' id='communityViewport'>
+        <div class='action-marquee-track' id='communityTrack'>
+          <div class='action-photo-frame'>
+            <img src='images/Tripper/TripSea.jpg' alt='Outdoor community gathering in Washington'>
+            <span class='location-badge'>&#9679; Seattle, WA</span>
+          </div>
+          <div class='action-photo-frame'>
+            <img src='images/Tripper/TripPort.jpg' alt='Quiet afternoon integration in Oregon'>
+            <span class='location-badge'>&#9679; Portland, OR</span>
+          </div>
+          <div class='action-photo-frame'>
+            <img src='images/Tripper/TripDenver.jpg' alt='Denver chapter gathering'>
+            <span class='location-badge'>&#9679; Denver, CO</span>
+          </div>
+          <div class='action-photo-frame'>
+            <img src='images/Tripper/TripSF.jpg' alt='San Francisco chapter gathering'>
+            <span class='location-badge'>&#9679; San Francisco, CA</span>
+          </div>
+          <div class='action-photo-frame'>
+            <img src='images/Tripper/TripAustin.jpg' alt='Austin chapter gathering'>
+            <span class='location-badge'>&#9679; Austin, TX</span>
+          </div>
+          <div class='action-photo-frame action-gradient-frame'>
+            <img src='images/Tripper/TLogo.png' alt='Tripeer' class='action-neutral-logo'>
+          </div>
+
+          <!-- Duplicated set for seamless horizontal loop -->
+          <div class='action-photo-frame' aria-hidden='true'>
+            <img src='images/Tripper/TripSea.jpg' alt=''>
+            <span class='location-badge'>&#9679; Seattle, WA</span>
+          </div>
+          <div class='action-photo-frame' aria-hidden='true'>
+            <img src='images/Tripper/TripPort.jpg' alt=''>
+            <span class='location-badge'>&#9679; Portland, OR</span>
+          </div>
+          <div class='action-photo-frame' aria-hidden='true'>
+            <img src='images/Tripper/TripDenver.jpg' alt=''>
+            <span class='location-badge'>&#9679; Denver, CO</span>
+          </div>
+          <div class='action-photo-frame' aria-hidden='true'>
+            <img src='images/Tripper/TripSF.jpg' alt=''>
+            <span class='location-badge'>&#9679; San Francisco, CA</span>
+          </div>
+          <div class='action-photo-frame' aria-hidden='true'>
+            <img src='images/Tripper/TripAustin.jpg' alt=''>
+            <span class='location-badge'>&#9679; Austin, TX</span>
+          </div>
+          <div class='action-photo-frame action-gradient-frame' aria-hidden='true'>
+            <img src='images/Tripper/TLogo.png' alt='' class='action-neutral-logo'>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class='section reveal' id='circles' style='padding-top:16px;'>
+      <div class='spotlight-split'>
+        <div class='spotlight-copy'>
+          <span class='spotlight-kicker'>Autumn Equinox</span>
+          <h3>The Cascade Forest Listening Walk</h3>
+          <p>A slow, unplugged morning walk through old-growth cedar trails paired with live acoustic field recordings and a closing herbal tea circle.</p>
+          <div style='display:flex; gap:10px; flex-wrap:wrap;'>
+            <button class='btn' onclick='toggleRsvp(this)'>Reserve Spot</button>
+            <button class='btn-outline' onclick='openLoginScreen(&quot;access&quot;)'>View Itinerary</button>
+          </div>
+        </div>
+        <div class='spotlight-photo'>
+          <img src='images/Tripper/TripeerTree.jpg' alt='Cascade Forest Listening Walk'>
+        </div>
+      </div>
+
+      <div class='section-head'>
+        <div>
+          <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);'>Community Gatherings</span>
+          <h2>Upcoming Events</h2>
+        </div>
+      </div>
+      <div class='gathering-row'>
+        <div>
+          <strong style='font-size:15px;'>Sunday Tea &amp; Post-Journey Integration</strong>
+          <div style='font-size:12px; color:var(--muted);'>Seattle, WA &middot; Facilitated Peer Circle &middot; 6 spots left</div>
+        </div>
+        <button class='btn-outline' onclick='toggleRsvp(this)'>Reserve Spot</button>
+      </div>
+      <div class='gathering-row'>
+        <div>
+          <strong style='font-size:15px;'>Botanical Conservatory Silent Walk</strong>
+          <div style='font-size:12px; color:var(--muted);'>Portland, OR &middot; Microdose &amp; Mindfulness &middot; 4 spots left</div>
+        </div>
+        <button class='btn-outline' onclick='toggleRsvp(this)'>Reserve Spot</button>
+      </div>
+      <div class='gathering-row gathering-more' onclick='openLoginScreen(&quot;access&quot;)'>
+        <div style='display:flex; flex-direction:column; align-items:center; gap:2px;'>
+          <span style='font-family:&quot;Cormorant Garamond&quot;, serif; font-size:28px; line-height:0.8; letter-spacing:0.16em; color:var(--ink);'>&bull;&bull;&bull;</span>
+          <span style='font-size:12px; color:var(--muted);'>14 more private regional gatherings &middot; Members only</span>
+        </div>
+      </div>
+    </section>
+
+    <section class='closing-reflection-section reveal' id='closingReflection'>
+      <div class='closing-lockup'>
+        <div class='closing-quote-column'>
+          <span class='closing-quote-mark' aria-hidden='true'>&ldquo;</span>
+          <blockquote class='closing-quote-text'>
+            I study myself more than any other subject. That is my metaphysics, that is my physics.
+          </blockquote>
+          <div class='closing-quote-author'>Michel de Montaigne, Essays</div>
+        </div>
+        <div class='closing-note-column'>
+          <span class='closing-note-eyebrow'>Parting Thought</span>
+          <h3>Carry What Stays Grounded</h3>
+          <p>Meaning rarely arrives all at once. It takes shape in quiet walks, honest conversations, and the patience to bring insight back into ordinary days alongside people who listen.</p>
+          <button type='button' class='btn' onclick='openLoginScreen(&quot;login&quot;)'>Enter the Circle</button>
+        </div>
+      </div>
+    </section>
+
+    <div class='dropdown-section' id='dropSafety'>
+      <div class='dropdown-header' onclick='toggleDropdown(&quot;dropSafety&quot;)'>
+        <h3>Harm-Reduction &amp; Safety Charter</h3>
+        <span class='dropdown-arrow'>▼</span>
+      </div>
+      <div class='dropdown-content'>
+        <div class='dropdown-content-inner'>
+          <p style='font-size:13px; color:var(--muted); margin-bottom:12px;'>Tripeer operates on strict non-commercial, harm-reduction principles. All members agree to prioritize physical safety, psychological consent, and complete confidentiality.</p>
+          <ul class='footer-links-list'>
+            <li><a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>-&gt; Read Full Safety Charter</a></li>
+            <li><a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>-&gt; Vetting Standards &amp; Guidelines</a></li>
+            <li><a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>-&gt; Emergency Protocol Directory</a></li>
+          </ul>
         </div>
       </div>
     </div>
 
-    <div class='editorial-manifesto'>
-      <p>Tripeer began with a simple conviction: intentional exploration should never feel isolating. Across the Pacific Northwest and beyond, our peer-vetted chapters bring together <em>thoughtful</em> explorers, somatic practitioners, and trusted trip sitters for grounded community and shared integration.</p>
-      <div style='display:flex; gap:12px; flex-wrap:wrap; align-items:center;'>
-        <button class='btn' onclick='openInvite()'>Request Membership</button>
-        <button class='btn-outline' onclick='toggleDropdown(&quot;dropSafety&quot;); document.getElementById(&quot;dropSafety&quot;).scrollIntoView({behavior:&quot;smooth&quot;});'>Our Harm-Reduction Ethos</button>
+    <div class='dropdown-section' id='dropSpots'>
+      <div class='dropdown-header' onclick='toggleDropdown(&quot;dropSpots&quot;)'>
+        <h3>Curated Set &amp; Setting Guides</h3>
+        <span class='dropdown-arrow'>▼</span>
       </div>
-    </div>
-  </section>
-
-  <section class='section reveal' id='directory'>
-    <div class='section-head'>
-      <div>
-        <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);'>21,940+ Verified Explorers</span>
-        <h2>Local Explorers</h2>
-      </div>
-      <div class='directory-controls-row'>
-        <input type='text' id='searchBox' class='search-input' placeholder='Search city or name...' oninput='renderCards(true)'>
-        <div class='rail-nav-group'>
-          <button type='button' class='rail-arrow-btn' onclick='nudgeRail(-320)' aria-label='Pan Left'>&larr;</button>
-          <button type='button' class='rail-arrow-btn' onclick='nudgeRail(320)' aria-label='Pan Right'>&rarr;</button>
+      <div class='dropdown-content'>
+        <div class='dropdown-content-inner'>
+          <p style='font-size:13px; color:var(--muted); margin-bottom:12px;'>Discover low-sensory public spaces, botanical gardens, and quiet natural horizons recommended by verified local members.</p>
+          <ul class='footer-links-list'>
+            <li><a href='#' onclick='showToast(&quot;Loading Seattle Botanical Index...&quot;); return false;'>-&gt; Seattle Quiet Space Index</a></li>
+            <li><a href='#' onclick='showToast(&quot;Loading Portland Guide...&quot;); return false;'>-&gt; Portland Conservatory Guide</a></li>
+            <li><a href='#' onclick='showToast(&quot;Loading Austin Guide...&quot;); return false;'>-&gt; Austin Hill Country Trails</a></li>
+          </ul>
         </div>
-      </div>
-    </div>
-    <div class='filters' id='filterBar'>
-      <button class='filter-chip active' data-filter='All'>All Modalities</button>
-      <button class='filter-chip' data-filter='Integration Circles'>Integration Circles</button>
-      <button class='filter-chip' data-filter='Sound Baths'>Sound Baths</button>
-      <button class='filter-chip' data-filter='Microdosing'>Microdosing</button>
-      <button class='filter-chip' data-filter='Nature Walks'>Nature Walks</button>
-      <button class='filter-chip' data-filter='Trip Sitters'>Trip Sitters</button>
-      <button class='filter-chip' data-filter='Macrodose'>Macrodose</button>
-      <button class='filter-chip' data-filter='Festival Companion'>Festival Companion</button>
-      <button class='filter-chip' data-filter='Knowledge Share'>Knowledge Share</button>
-      <button class='filter-chip' data-filter='Plant Medicine'>Plant Medicine</button>
-      <button class='filter-chip' data-filter='Psychonaut'>Psychonaut</button>
-    </div>
-    <div class='member-rail-shell'>
-      <div class='member-rail' id='memberRail'></div>
-    </div>
-    <div class='rail-status-bar'>
-      <span>21,940+ verified explorers</span>
-      <div class='rail-progress-track'>
-        <div class='rail-progress-fill' id='railProgressFill'></div>
       </div>
     </div>
 
-    <div class='verify-cta-banner'>
-      <div class='verify-cta-copy'>
-        <h4>Want to browse the full member directory?</h4>
-        <p>Complete a quick peer-vetted safety check to unlock full profiles, local integration circles, and direct introductions.</p>
+    <div class='dropdown-section' id='dropNotes'>
+      <div class='dropdown-header' onclick='toggleDropdown(&quot;dropNotes&quot;)'>
+        <h3>Community Field Notes &amp; Reflections</h3>
+        <span class='dropdown-arrow'>▼</span>
       </div>
-      <div class='verify-cta-actions'>
-        <button type='button' class='btn' onclick='openInvite()'>Get Verified to Join</button>
-        <button type='button' class='verify-inline-link' onclick='openInvite()'>How verification works &rarr;</button>
-      </div>
-    </div>
-  </section>
-
-  <section class='action-gallery-section reveal'>
-    <div class='action-gallery-header'>
-      <span class='action-gallery-label'>Our Community in Action</span>
-    </div>
-    <div class='action-marquee-viewport' id='communityViewport'>
-      <div class='action-marquee-track' id='communityTrack'>
-        <div class='action-photo-frame'>
-          <img src='images/Tripper/TripSea.jpg' alt='Outdoor community gathering in Washington'>
-          <span class='location-badge'>&#9679; Seattle, WA</span>
+      <div class='dropdown-content'>
+        <div class='dropdown-content-inner'>
+          <p style='font-size:13px; color:var(--muted); margin-bottom:12px;'>An ad-free, non-algorithmic reading space where members share anonymous integration notes, book recommendations, and ambient soundscapes.</p>
+          <ul class='footer-links-list'>
+            <li><a href='#' onclick='showToast(&quot;Opening Field Notes archive...&quot;); return false;'>-&gt; Read Latest Integration Essay</a></li>
+            <li><a href='#' onclick='showToast(&quot;Streaming audio...&quot;); return false;'>-&gt; Listen to 45-Min Ambient Session</a></li>
+            <li><a href='#' onclick='openLoginScreen(&quot;login&quot;); return false;'>-&gt; Submit a Field Reflection</a></li>
+          </ul>
         </div>
-        <div class='action-photo-frame'>
-          <img src='images/Tripper/TripPort.jpg' alt='Quiet afternoon integration in Oregon'>
-          <span class='location-badge'>&#9679; Portland, OR</span>
-        </div>
-        <div class='action-photo-frame'>
-          <img src='images/Tripper/TripDenver.jpg' alt='Denver chapter gathering'>
-          <span class='location-badge'>&#9679; Denver, CO</span>
-        </div>
-        <div class='action-photo-frame'>
-          <img src='images/Tripper/TripSF.jpg' alt='San Francisco chapter gathering'>
-          <span class='location-badge'>&#9679; San Francisco, CA</span>
-        </div>
-        <div class='action-photo-frame'>
-          <img src='images/Tripper/TripAustin.jpg' alt='Austin chapter gathering'>
-          <span class='location-badge'>&#9679; Austin, TX</span>
-        </div>
-        <div class='action-photo-frame action-gradient-frame'>
-          <img src='images/Tripper/TLogo.png' alt='Tripeer' class='action-neutral-logo'>
-        </div>
-
-        <!-- Duplicated set for seamless horizontal loop -->
-        <div class='action-photo-frame' aria-hidden='true'>
-          <img src='images/Tripper/TripSea.jpg' alt=''>
-          <span class='location-badge'>&#9679; Seattle, WA</span>
-        </div>
-        <div class='action-photo-frame' aria-hidden='true'>
-          <img src='images/Tripper/TripPort.jpg' alt=''>
-          <span class='location-badge'>&#9679; Portland, OR</span>
-        </div>
-        <div class='action-photo-frame' aria-hidden='true'>
-          <img src='images/Tripper/TripDenver.jpg' alt=''>
-          <span class='location-badge'>&#9679; Denver, CO</span>
-        </div>
-        <div class='action-photo-frame' aria-hidden='true'>
-          <img src='images/Tripper/TripSF.jpg' alt=''>
-          <span class='location-badge'>&#9679; San Francisco, CA</span>
-        </div>
-        <div class='action-photo-frame' aria-hidden='true'>
-          <img src='images/Tripper/TripAustin.jpg' alt=''>
-          <span class='location-badge'>&#9679; Austin, TX</span>
-        </div>
-        <div class='action-photo-frame action-gradient-frame' aria-hidden='true'>
-          <img src='images/Tripper/TLogo.png' alt='' class='action-neutral-logo'>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class='section reveal' id='circles' style='padding-top:16px;'>
-    <div class='spotlight-split'>
-      <div class='spotlight-copy'>
-        <span class='spotlight-kicker'>Autumn Equinox</span>
-        <h3>The Cascade Forest Listening Walk</h3>
-        <p>A slow, unplugged morning walk through old-growth cedar trails paired with live acoustic field recordings and a closing herbal tea circle.</p>
-        <div style='display:flex; gap:10px; flex-wrap:wrap;'>
-          <button class='btn' onclick='toggleRsvp(this)'>Reserve Spot</button>
-          <button class='btn-outline' onclick='openInvite()'>View Itinerary</button>
-        </div>
-      </div>
-      <div class='spotlight-photo'>
-        <img src='images/Tripper/TripeerTree.jpg' alt='Cascade Forest Listening Walk'>
-      </div>
-    </div>
-
-    <div class='section-head'>
-      <div>
-        <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);'>Community Gatherings</span>
-        <h2>Upcoming Events</h2>
-      </div>
-    </div>
-    <div class='gathering-row'>
-      <div>
-        <strong style='font-size:15px;'>Sunday Tea &amp; Post-Journey Integration</strong>
-        <div style='font-size:12px; color:var(--muted);'>Seattle, WA &middot; Facilitated Peer Circle &middot; 6 spots left</div>
-      </div>
-      <button class='btn-outline' onclick='toggleRsvp(this)'>Reserve Spot</button>
-    </div>
-    <div class='gathering-row'>
-      <div>
-        <strong style='font-size:15px;'>Botanical Conservatory Silent Walk</strong>
-        <div style='font-size:12px; color:var(--muted);'>Portland, OR &middot; Microdose &amp; Mindfulness &middot; 4 spots left</div>
-      </div>
-      <button class='btn-outline' onclick='toggleRsvp(this)'>Reserve Spot</button>
-    </div>
-    <div class='gathering-row gathering-more' onclick='openInvite()'>
-      <div style='display:flex; flex-direction:column; align-items:center; gap:2px;'>
-        <span style='font-family:&quot;Cormorant Garamond&quot;, serif; font-size:28px; line-height:0.8; letter-spacing:0.16em; color:var(--ink);'>&bull;&bull;&bull;</span>
-        <span style='font-size:12px; color:var(--muted);'>14 more private regional gatherings &middot; Members only</span>
-      </div>
-    </div>
-  </section>
-
-  <section class='closing-reflection-section reveal' id='closingReflection'>
-    <div class='closing-lockup'>
-      <div class='closing-quote-column'>
-        <span class='closing-quote-mark' aria-hidden='true'>&ldquo;</span>
-        <blockquote class='closing-quote-text'>
-          I study myself more than any other subject. That is my metaphysics, that is my physics.
-        </blockquote>
-        <div class='closing-quote-author'>Michel de Montaigne, Essays</div>
-      </div>
-      <div class='closing-note-column'>
-        <span class='closing-note-eyebrow'>Parting Thought</span>
-        <h3>Carry What Stays Grounded</h3>
-        <p>Meaning rarely arrives all at once. It takes shape in quiet walks, honest conversations, and the patience to bring insight back into ordinary days alongside people who listen.</p>
-        <button type='button' class='btn' onclick='openInvite()'>Enter the Circle</button>
-      </div>
-    </div>
-  </section>
-
-  <div class='dropdown-section' id='dropSafety'>
-    <div class='dropdown-header' onclick='toggleDropdown(&quot;dropSafety&quot;)'>
-      <h3>Harm-Reduction &amp; Safety Charter</h3>
-      <span class='dropdown-arrow'>▼</span>
-    </div>
-    <div class='dropdown-content'>
-      <div class='dropdown-content-inner'>
-        <p style='font-size:13px; color:var(--muted); margin-bottom:12px;'>Tripeer operates on strict non-commercial, harm-reduction principles. All members agree to prioritize physical safety, psychological consent, and complete confidentiality.</p>
-        <ul class='footer-links-list'>
-          <li><a href='#' onclick='openInvite(); return false;'>-> Read Full Safety Charter</a></li>
-          <li><a href='#' onclick='openInvite(); return false;'>-> Vetting Standards &amp; Guidelines</a></li>
-          <li><a href='#' onclick='openInvite(); return false;'>-> Emergency Protocol Directory</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class='dropdown-section' id='dropSpots'>
-    <div class='dropdown-header' onclick='toggleDropdown(&quot;dropSpots&quot;)'>
-      <h3>Curated Set &amp; Setting Guides</h3>
-      <span class='dropdown-arrow'>▼</span>
-    </div>
-    <div class='dropdown-content'>
-      <div class='dropdown-content-inner'>
-        <p style='font-size:13px; color:var(--muted); margin-bottom:12px;'>Discover low-sensory public spaces, botanical gardens, and quiet natural horizons recommended by verified local members.</p>
-        <ul class='footer-links-list'>
-          <li><a href='#' onclick='showToast(&quot;Loading Seattle Botanical Index...&quot;); return false;'>-> Seattle Quiet Space Index</a></li>
-          <li><a href='#' onclick='showToast(&quot;Loading Portland Guide...&quot;); return false;'>-> Portland Conservatory Guide</a></li>
-          <li><a href='#' onclick='showToast(&quot;Loading Austin Guide...&quot;); return false;'>-> Austin Hill Country Trails</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class='dropdown-section' id='dropNotes'>
-    <div class='dropdown-header' onclick='toggleDropdown(&quot;dropNotes&quot;)'>
-      <h3>Community Field Notes &amp; Reflections</h3>
-      <span class='dropdown-arrow'>▼</span>
-    </div>
-    <div class='dropdown-content'>
-      <div class='dropdown-content-inner'>
-        <p style='font-size:13px; color:var(--muted); margin-bottom:12px;'>An ad-free, non-algorithmic reading space where members share anonymous integration notes, book recommendations, and ambient soundscapes.</p>
-        <ul class='footer-links-list'>
-          <li><a href='#' onclick='showToast(&quot;Opening Field Notes archive...&quot;); return false;'>-> Read Latest Integration Essay</a></li>
-          <li><a href='#' onclick='showToast(&quot;Streaming audio...&quot;); return false;'>-> Listen to 45-Min Ambient Session</a></li>
-          <li><a href='#' onclick='openInvite(); return false;'>-> Submit a Field Reflection</a></li>
-        </ul>
       </div>
     </div>
   </div>
@@ -2209,19 +2526,19 @@
       <div class='footer-col'>
         <h4>Discovery</h4>
         <ul class='footer-links'>
-          <li><a href='#directory' onclick='document.getElementById(&quot;directory&quot;).scrollIntoView({behavior:&quot;smooth&quot;}); return false;'>Directory</a></li>
-          <li><a href='#circles' onclick='document.getElementById(&quot;circles&quot;).scrollIntoView({behavior:&quot;smooth&quot;}); return false;'>Circles &amp; Events</a></li>
-          <li><a href='#' onclick='toggleDropdown(&quot;dropSpots&quot;); return false;'>Set &amp; Setting Guides</a></li>
-          <li><a href='#' onclick='toggleDropdown(&quot;dropNotes&quot;); return false;'>Field Notes</a></li>
+          <li><a href='#directory' onclick='navigateToSection(&quot;directory&quot;); return false;'>Directory</a></li>
+          <li><a href='#circles' onclick='navigateToSection(&quot;circles&quot;); return false;'>Circles &amp; Events</a></li>
+          <li><a href='#' onclick='navigateToDropdown(&quot;dropSpots&quot;); return false;'>Set &amp; Setting Guides</a></li>
+          <li><a href='#' onclick='navigateToDropdown(&quot;dropNotes&quot;); return false;'>Field Notes</a></li>
         </ul>
       </div>
       <div class='footer-col'>
         <h4>Trust &amp; Safety</h4>
         <ul class='footer-links'>
-          <li><a href='#' onclick='openInvite(); return false;'>Safety Charter</a></li>
-          <li><a href='#' onclick='openInvite(); return false;'>Vetting Process</a></li>
-          <li><a href='#' onclick='openInvite(); return false;'>Code of Conduct</a></li>
-          <li><a href='#' onclick='openInvite(); return false;'>Request Invite</a></li>
+          <li><a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>Safety Charter</a></li>
+          <li><a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>Vetting Process</a></li>
+          <li><a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>Code of Conduct</a></li>
+          <li><a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>Request Access</a></li>
         </ul>
       </div>
       <div class='footer-col'>
@@ -2237,9 +2554,9 @@
     <div class='footer-bottom'>
       <p>&copy; 2026 Tripeer Community Network. All rights reserved. Non-commercial, peer-vetted.</p>
       <div class='footer-bottom-links'>
-        <a href='#' onclick='openInvite(); return false;'>Privacy Policy</a>
-        <a href='#' onclick='openInvite(); return false;'>Terms of Membership</a>
-        <a href='#' onclick='openInvite(); return false;'>Security</a>
+        <a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>Privacy Policy</a>
+        <a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>Terms of Membership</a>
+        <a href='#' onclick='openLoginScreen(&quot;access&quot;); return false;'>Security</a>
       </div>
     </div>
   </footer>
@@ -2252,18 +2569,6 @@
       <div style='display:flex; gap:10px; justify-content:flex-end;'>
         <button class='btn-outline' onclick='closeModals()'>Cancel</button>
         <button class='btn' onclick='sendNote()'>Send Introduction</button>
-      </div>
-    </div>
-  </div>
-
-  <div class='modal-bg' id='inviteModal'>
-    <div class='modal'>
-      <h3>Request Membership</h3>
-      <p style='font-size:13px; color:var(--muted);'>Tripeer is strictly non-commercial, peer-vetted, and rooted in harm reduction.</p>
-      <input type='email' placeholder='you@domain.com'>
-      <div style='display:flex; gap:10px; justify-content:flex-end;'>
-        <button class='btn-outline' onclick='closeModals()'>Close</button>
-        <button class='btn' onclick='submitInvite()'>Join Waitlist</button>
       </div>
     </div>
   </div>
@@ -2288,6 +2593,83 @@
     { name: 'Caleb K.', city: 'Boulder, CO', age: 32, verifiedDate: 'May 09, 2024', modalities: ['Knowledge Share', 'Psychonaut'], bio: 'Archivist of contemplative literature and open-source integration notes.', bg: '#ECE8F3', initials: 'CK' },
     { name: 'Miriam A.', city: 'Eugene, OR', age: 39, verifiedDate: 'January 11, 2024', modalities: ['Plant Medicine', 'Integration Circles'], bio: 'Facilitating small, unhurried sharing circles around re-entry into daily life.', bg: '#F6E8E2', initials: 'MA' }
   ];
+
+  /* View & Auth Screen Navigation */
+  function openLoginScreen(defaultTab = 'login') {
+    document.getElementById('mainSanctuaryView').classList.add('view-hidden');
+    document.getElementById('authScreen').classList.remove('view-hidden');
+    document.getElementById('navLoginBtn').classList.add('is-active');
+    switchAuthTab(defaultTab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showMainView() {
+    document.getElementById('authScreen').classList.add('view-hidden');
+    document.getElementById('mainSanctuaryView').classList.remove('view-hidden');
+    document.getElementById('navLoginBtn').classList.remove('is-active');
+    requestAnimationFrame(syncLoopBoundaries);
+  }
+
+  function navigateToSection(id) {
+    showMainView();
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 30);
+  }
+
+  function navigateToDropdown(id) {
+    showMainView();
+    setTimeout(() => {
+      toggleDropdown(id);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 30);
+  }
+
+  const tabCopy = {
+    login: {
+      title: 'Welcome Back',
+      sub: 'Sign in to access your local chapter, integration circles, and direct messages.'
+    },
+    register: {
+      title: 'Create Your Account',
+      sub: 'Register with an invite code to set up your member profile and safety preferences.'
+    },
+    access: {
+      title: 'Request Access',
+      sub: 'Tripeer is peer-vetted and non-commercial. Submit your details to join the review queue.'
+    }
+  };
+
+  function switchAuthTab(tabName) {
+    ['login', 'register', 'access'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+      document.getElementById('panel-' + t).classList.toggle('active', t === tabName);
+    });
+    if (tabCopy[tabName]) {
+      document.getElementById('authHeading').textContent = tabCopy[tabName].title;
+      document.getElementById('authSubheading').textContent = tabCopy[tabName].sub;
+    }
+  }
+
+  function handleLoginSubmit(e) {
+    e.preventDefault();
+    showToast('Signed in to Tripeer sandbox.');
+    showMainView();
+  }
+
+  function handleRegisterSubmit(e) {
+    e.preventDefault();
+    showToast('Account registered. Pending peer verification.');
+    switchAuthTab('login');
+  }
+
+  function handleAccessSubmit(e) {
+    e.preventDefault();
+    showToast('Access request submitted for review.');
+    showMainView();
+  }
 
   /* Slow non-stop scroll + click-drag pan for Community in Action */
   (function initCommunityGalleryScroll() {
@@ -2477,7 +2859,7 @@
     `).join('');
 
     const moreCardHtml = `
-      <div class='card card-more' onclick='openInvite()'>
+      <div class='card card-more' onclick='openLoginScreen(&quot;access&quot;)'>
         <div>
           <div class='more-dots'>&bull;&bull;&bull;</div>
           <div style='font-weight:600; font-size:14px; margin-bottom:4px;'>21,940+ Verified Explorers</div>
@@ -2532,12 +2914,10 @@
     document.getElementById('modalTitle').textContent = 'Say Hello to ' + name;
     document.getElementById('helloModal').classList.add('open');
   }
-  function openInvite() { document.getElementById('inviteModal').classList.add('open'); }
   function closeModals() {
     document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('open'));
   }
   function sendNote() { closeModals(); showToast('Introduction sent with care.'); }
-  function submitInvite() { closeModals(); showToast('Invite request received.'); }
   function toggleRsvp(btn) {
     const reserved = btn.dataset.reserved === '1';
     btn.dataset.reserved = reserved ? '0' : '1';

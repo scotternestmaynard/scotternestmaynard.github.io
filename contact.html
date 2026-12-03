@@ -69,17 +69,22 @@
             height: 64px;
         }
         
-        /* Header Logo with Swiss Signal Red Square */
+        /* Header Logo */
         .logo {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            gap: 10px;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
             text-decoration: none;
             color: #111111;
-            text-transform: uppercase;
+            transition: color 0.15s ease;
+        }
+
+        .logo:hover {
+            color: #D92B2B;
         }
 
         .logo-dot {
@@ -202,7 +207,7 @@
         }
 
         .hero-inner {
-            padding-top: 36px;
+            padding-top: 20px;
             padding-bottom: 40px;
         }
         
@@ -211,6 +216,7 @@
             font-weight: 600;
             line-height: 1.05;
             letter-spacing: -0.035em;
+            margin-top: 158px;
             margin-bottom: 28px;
             color: #111111;
         }
@@ -280,27 +286,6 @@
 
         .media-frame:hover {
             border-color: #111111;
-        }
-
-        .media-frame-bar {
-            padding: 10px 16px;
-            border-bottom: 1px solid #E0E0E0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 500;
-            color: #555555;
-            background-color: #FFFFFF;
-        }
-
-        .media-frame-num {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        }
-
-        .media-frame-label {
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
         }
 
         .media-frame-body {
@@ -459,12 +444,13 @@
             }
 
             .hero-inner {
-                padding-top: 28px;
+                padding-top: 16px;
                 padding-bottom: 32px;
             }
 
             .project-title {
                 font-size: 32px;
+                margin-top: 124px;
             }
 
             .project-meta {
@@ -549,10 +535,6 @@
             <div class="container">
                 <div class="contact-grid">
                     <div class="media-frame contact-img-container">
-                        <div class="media-frame-bar">
-                            <span class="media-frame-num">FIG. 01</span>
-                            <span class="media-frame-label"> </span>
-                        </div>
                         <div class="media-frame-body">
                             <img src="images/scott1.jpg" alt="Scott Maynard">
                         </div>

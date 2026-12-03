@@ -63,17 +63,22 @@
             height: 64px;
         }
         
-        /* Header Logo with Swiss Signal Red Square */
+        /* Header Logo */
         .logo {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            gap: 10px;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
             text-decoration: none;
             color: #111111;
-            text-transform: uppercase;
+            transition: color 0.15s ease;
+        }
+
+        .logo:hover {
+            color: #D92B2B;
         }
 
         .logo-dot {
@@ -185,7 +190,7 @@
             visibility: visible;
         }
 
-        /* 01 / Portfolio Index Hero Block */
+        /* Hero Block */
         .hero-section {
             padding-top: 64px;
             border-bottom: 1px solid #E0E0E0;
@@ -197,29 +202,8 @@
             padding-bottom: 64px;
         }
 
-        .hero-meta-bar {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #E0E0E0;
-            font-size: 11px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #555555;
-        }
-
-        .hero-meta-bar .meta-center {
-            text-align: center;
-        }
-
-        .hero-meta-bar .meta-right {
-            text-align: right;
-        }
-
         .hero-statement-wrap {
-            padding-top: 56px;
+            padding-top: 190px;
             max-width: 980px;
         }
 
@@ -231,7 +215,7 @@
             color: #111111;
         }
         
-        /* 02 / Selected Work Section */
+        /* 01 / Selected Work Section */
         .portfolio {
             padding: 72px 0 96px;
             background-color: #F8F8F8;
@@ -389,7 +373,7 @@
             color: #F8F8F8;
         }
 
-        /* 03 / Career Ledger Section */
+        /* 02 / Career Ledger Section */
         .career-section {
             padding: 72px 0 96px;
             background-color: #FFFFFF;
@@ -434,7 +418,7 @@
             text-align: right;
         }
         
-        /* 06 / Inquiries & Collaboration Footer */
+        /* 03 / Inquiries & Collaboration Footer */
         footer {
             background-color: #F8F8F8;
             color: #111111;
@@ -612,19 +596,8 @@
                 display: block;
             }
 
-            .hero-meta-bar {
-                grid-template-columns: 1fr;
-                gap: 4px;
-                padding-bottom: 14px;
-            }
-
-            .hero-meta-bar .meta-center,
-            .hero-meta-bar .meta-right {
-                text-align: left;
-            }
-
             .hero-statement-wrap {
-                padding-top: 40px;
+                padding-top: 152px;
             }
 
             .ledger-row {
@@ -639,7 +612,6 @@
         <div class="container">
             <nav>
                 <a href="index.html" class="logo">
-                    
                     <span>Scott Maynard</span>
                 </a>
                 <ul class="nav-links">
@@ -662,15 +634,10 @@
     <div class="mobile-menu-overlay"></div>
     
     <main>
-        <!-- 01 / Portfolio Index Hero Block -->
+        <!-- Hero Block -->
         <section class="hero-section">
             <div class="container">
                 <div class="hero-inner">
-                    <div class="hero-meta-bar">
-                        <div>01 / Portfolio Index</div>
-                        <div class="meta-center"> </div>
-                        <div class="meta-right">PNW</div>
-                    </div>
                     <div class="hero-statement-wrap">
                         <h1 class="hero-headline">
                             Multidisciplinary visual design across brand identity, marketing, 3D visualization, and digital interfaces.
@@ -680,12 +647,12 @@
             </div>
         </section>
 
-        <!-- 02 / Selected Work -->
+        <!-- 01 / Selected Work -->
         <section id="work" class="portfolio">
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <p class="section-kicker">02 / Selected Work</p>
+                        <p class="section-kicker">01 / Selected Work</p>
                         <h2 class="section-title">Featured Case Studies</h2>
                     </div>
                     <div class="section-archive-tag">01 - 08 / Archive</div>
@@ -887,12 +854,12 @@
             </div>
         </section>
 
-        <!-- 03 / Career Ledger -->
+        <!-- 02 / Career Ledger -->
         <section class="career-section">
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <p class="section-kicker">03 / Career Ledger</p>
+                        <p class="section-kicker">02 / Career Ledger</p>
                         <h2 class="section-title">Selected Experience</h2>
                     </div>
                     <div class="section-archive-tag">8+ Years Practice</div>
@@ -936,12 +903,12 @@
         </section>
     </main>
     
-    <!-- 06 / Inquiries & Collaboration Footer -->
+    <!-- 03 / Inquiries & Collaboration Footer -->
     <footer id="contact">
         <div class="container">
             <div class="footer-grid">
                 <div>
-                    <p class="section-kicker">06 / Inquiries &amp; Collaboration</p>
+                    <p class="section-kicker">03 / Inquiries &amp; Collaboration</p>
                     <h2 class="footer-headline">
                         Open to design roles, brand projects, and creative collaborations.
                     </h2>

@@ -63,17 +63,22 @@
             height: 64px;
         }
         
-        /* Header Logo with Swiss Signal Red Square */
+        /* Header Logo */
         .logo {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            gap: 10px;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
             text-decoration: none;
             color: #111111;
-            text-transform: uppercase;
+            transition: color 0.15s ease;
+        }
+
+        .logo:hover {
+            color: #D92B2B;
         }
 
         .logo-dot {
@@ -196,7 +201,7 @@
         }
 
         .hero-inner {
-            padding-top: 24px;
+            padding-top: 20px;
             padding-bottom: 48px;
         }
         
@@ -206,7 +211,7 @@
             align-items: center;
             gap: 16px;
             padding-bottom: 18px;
-            margin-bottom: 32px;
+            margin-bottom: 190px;
             border-bottom: 1px solid #E0E0E0;
             font-size: 11px;
             font-weight: 500;
@@ -468,8 +473,12 @@
             }
 
             .hero-inner {
-                padding-top: 20px;
+                padding-top: 16px;
                 padding-bottom: 36px;
+            }
+
+            .hero-top-meta {
+                margin-bottom: 152px;
             }
 
             .project-title {
