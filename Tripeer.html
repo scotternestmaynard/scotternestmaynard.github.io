@@ -2291,6 +2291,58 @@
       </div>
     </section>
 
+    <section class='section reveal' id='directory'>
+      <div class='section-head'>
+        <div>
+          <span style='font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted);'>Peer-Vetted Network</span>
+          <h2>Local Explorers</h2>
+        </div>
+        <div class='directory-controls-row'>
+          <input type='search' id='searchBox' class='search-input' placeholder='Search city, name, or modality...' oninput='renderCards(true)'>
+          <div class='rail-nav-group'>
+            <button type='button' class='rail-arrow-btn' onclick='nudgeRail(-320)' aria-label='Scroll left'>&larr;</button>
+            <button type='button' class='rail-arrow-btn' onclick='nudgeRail(320)' aria-label='Scroll right'>&rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class='filters'>
+        <button type='button' class='filter-chip active' data-filter='All Modalities'>All Modalities</button>
+        <button type='button' class='filter-chip' data-filter='Integration Circles'>Integration Circles</button>
+        <button type='button' class='filter-chip' data-filter='Sound Baths'>Sound Baths</button>
+        <button type='button' class='filter-chip' data-filter='Microdosing'>Microdosing</button>
+        <button type='button' class='filter-chip' data-filter='Nature Walks'>Nature Walks</button>
+        <button type='button' class='filter-chip' data-filter='Trip Sitters'>Trip Sitters</button>
+        <button type='button' class='filter-chip' data-filter='Macrodose'>Macrodose</button>
+        <button type='button' class='filter-chip' data-filter='Psychonaut'>Psychonaut</button>
+        <button type='button' class='filter-chip' data-filter='Festival Companion'>Festival Companion</button>
+        <button type='button' class='filter-chip' data-filter='Plant Medicine'>Plant Medicine</button>
+        <button type='button' class='filter-chip' data-filter='Knowledge Share'>Knowledge Share</button>
+      </div>
+
+      <div class='member-rail-shell'>
+        <div class='member-rail' id='memberRail'></div>
+      </div>
+
+      <div class='rail-status-bar'>
+        <span>Drag or scroll to browse verified profiles</span>
+        <div class='rail-progress-track'>
+          <div class='rail-progress-fill' id='railProgressFill'></div>
+        </div>
+      </div>
+
+      <div class='verify-cta-banner'>
+        <div class='verify-cta-copy'>
+          <h4>Ready to Register &amp; Join Your Local Chapter?</h4>
+          <p>Create a member account with an invite code or request peer-vetted access to unlock full profiles, regional chats, and private circles.</p>
+        </div>
+        <div class='verify-cta-actions'>
+          <button type='button' class='verify-inline-link' onclick='openLoginScreen(&quot;access&quot;)'>Request Access</button>
+          <button type='button' class='btn' onclick='openLoginScreen(&quot;register&quot;)'>Register Account</button>
+        </div>
+      </div>
+    </section>
+
     <section class='action-gallery-section reveal'>
       <div class='action-gallery-header'>
         <span class='action-gallery-label'>Our Community in Action</span>
@@ -2690,7 +2742,7 @@
     requestAnimationFrame(step);
   })();
 
-  let activeFilter = 'All';
+  let activeFilter = 'All Modalities';
   let exactScrollLeft = 0;
   let loopSetWidth = 0;
   let isDragging = false;
@@ -2827,7 +2879,7 @@
   function renderCards(resetScroll = false) {
     const q = document.getElementById('searchBox').value.toLowerCase();
     const filtered = members.filter(m =>
-      (activeFilter === 'All' || m.modalities.includes(activeFilter)) &&
+      (activeFilter === 'All Modalities' || m.modalities.includes(activeFilter)) &&
       (m.name.toLowerCase().includes(q) || m.city.toLowerCase().includes(q) || m.modalities.some(mod => mod.toLowerCase().includes(q)))
     );
 
