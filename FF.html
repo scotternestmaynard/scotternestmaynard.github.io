@@ -308,18 +308,18 @@
             background-color: #F2F2F2;
         }
 
-        .video-grid {
+        .media-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 28px;
             align-items: start;
         }
 
-        .video-grid .media-frame-body {
+        .media-grid .media-frame-body {
             overflow: hidden;
         }
 
-        .video-grid video.project-img {
+        .media-grid video.project-img {
             width: 100%;
             height: auto;
             display: block;
@@ -461,7 +461,7 @@
 
         /* Mobile responsiveness */
         @media (max-width: 768px) {
-            .video-grid {
+            .media-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
             }
@@ -596,7 +596,7 @@
                         </div>
                     </div>
                     
-                    <div class="video-grid">
+                    <div class="media-grid">
                         <div class="media-frame">
                             <div class="media-frame-bar">
                                 <span class="media-frame-num">FIG. 04A</span>
@@ -665,26 +665,28 @@
                         </div>
                     </div>
 
-                    <div class="media-frame">
-                        <div class="media-frame-bar">
-                            <span class="media-frame-num">FIG. 07A</span>
-                            <span class="media-frame-label">Wayfinding</span>
+                    <div class="media-grid">
+                        <div class="media-frame">
+                            <div class="media-frame-bar">
+                                <span class="media-frame-num">FIG. 07A</span>
+                                <span class="media-frame-label">Wayfinding</span>
+                            </div>
+                            <div class="media-frame-body">
+                                <img src="images/FF/GlassSign.jpg" alt="Fusion Fest 26 Secondary Signage Detail 1" class="project-img">
+                            </div>
                         </div>
-                        <div class="media-frame-body">
-                            <img src="images/FF/GlassSign.jpg" alt="Fusion Fest 26 Signage" class="project-img">
+
+                        <div class="media-frame">
+                            <div class="media-frame-bar">
+                                <span class="media-frame-num">FIG. 07B</span>
+                                <span class="media-frame-label"></span>
+                            </div>
+                            <div class="media-frame-body">
+                                <img src="images/FF/GlassSign2.jpg" alt="Fusion Fest 26 Secondary Signage Detail 2" class="project-img">
+                            </div>
                         </div>
                     </div>
-
-                    <div class="media-frame">
-                        <div class="media-frame-bar">
-                            <span class="media-frame-num">FIG. 07B</span>
-                            <span class="media-frame-label"></span>
-                        </div>
-                        <div class="media-frame-body">
-                            <img src="images/FF/GlassSign2.jpg" alt="Fusion Fest 26 Secondary Signage" class="project-img">
-                        </div>
-                    </div>
-
+                    
                     <div class="media-frame">
                         <div class="media-frame-bar">
                             <span class="media-frame-num">FIG. 07C</span>
@@ -714,7 +716,6 @@
                             <img src="images/FF/GlassP1.jpg" alt="Fusion Fest 26 Print Application" class="project-img">
                         </div>
                     </div>
-
 
                     <div class="media-frame">
                         <div class="media-frame-bar">
